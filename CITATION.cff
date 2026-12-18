@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Addenda 5e-5g: RMS and averaged-conjugate certificates for Frobenius stability of finite-group relations (AI-assisted working notes, not peer reviewed)"
+authors:
+  - family-names: "Park"
+    given-names: "JuHyeok"
+    orcid: "https://orcid.org/0009-0003-7180-273X"
+version: "0.1.0"
+date-released: 2026-12-18
+type: report
+license: MIT
+# repository-code: add the GitHub URL after publishing

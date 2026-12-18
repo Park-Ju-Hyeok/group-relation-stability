@@ -1,0 +1,17 @@
+delta  C_new(delta)=bound/delta   (old: 5+8*phi(4d^2)*d)
+ 0.01    1.0206     5.0400
+ 0.05    1.1161     5.2015
+ 0.10    1.2751     5.4124
+ 0.15    1.5018     5.6438
+ 0.20    1.8463     5.9109
+ 0.25    2.4292     6.2376
+ 0.30    3.6777     6.6667
+ 0.34    7.6897     7.1404
+
+violations: 0
+관측 최대 final/delta (랜덤): {'C5': np.float64(0.602), 'S3_std': np.float64(0.604), 'S3_perm': np.float64(0.556), 'S3_triv+sign': np.float64(0.567), 'S3_triv+std': np.float64(0.524), 'S4_std': np.float64(0.573), 'S4_perm': np.float64(0.609)}
+S3_std 적대적 탐색 최대 final/delta (delta<=0.25): 0.7625
+
+real	0m15.107s
+user	0m14.800s
+sys	0m0.091s

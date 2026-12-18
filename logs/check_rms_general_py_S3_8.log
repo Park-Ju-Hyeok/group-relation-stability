@@ -1,0 +1,14 @@
+S3 a_gen=1.3540 a_max=2.2730 b=1.2914 반지름 0.2738
+  eps=0.01: 생성원 bound/eps=1.389  모든 g 2.308
+  eps=0.05: 생성원 bound/eps=1.557  모든 g 2.476
+  eps=0.1: 생성원 bound/eps=1.866  모든 g 2.785
+  eps=0.15: 생성원 bound/eps=2.379  모든 g 3.298
+violations: 0
+{표현: (시행수, 관측 최대 생성원 dist/eps, 모든 g dist/eps)}:
+   std d2 (13, np.float64(0.609), np.float64(0.736))
+적대적 탐색 [std d2] eps=0.050: 최대 생성원 dist/eps = 0.7661  (증명 bound/eps = 1.557)
+적대적 탐색 [std d2] eps=0.150: 최대 생성원 dist/eps = 0.7721  (증명 bound/eps = 2.379)
+
+real	0m50.638s
+user	0m49.860s
+sys	0m0.053s

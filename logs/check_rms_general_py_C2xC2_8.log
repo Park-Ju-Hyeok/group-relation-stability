@@ -1,0 +1,17 @@
+C2xC2 a_gen=1.2247 a_max=1.2247 b=0.9186 반지름 0.3849
+  eps=0.01: 생성원 bound/eps=1.242  모든 g 1.242
+  eps=0.05: 생성원 bound/eps=1.321  모든 g 1.321
+  eps=0.1: 생성원 bound/eps=1.450  모든 g 1.450
+  eps=0.15: 생성원 bound/eps=1.627  모든 g 1.627
+violations: 0
+{표현: (시행수, 관측 최대 생성원 dist/eps, 모든 g dist/eps)}:
+   d1(+,-) (37, np.float64(0.501), np.float64(0.502))
+   d2 diag (11, np.float64(0.636), np.float64(0.636))
+   d2 (a,b)=(-,-)⊕(+,+) (10, np.float64(0.625), np.float64(0.625))
+   d3 (7, np.float64(0.601), np.float64(0.601))
+적대적 탐색 [d2 diag] eps=0.050: 최대 생성원 dist/eps = 0.7071  (증명 bound/eps = 1.321)
+적대적 탐색 [d2 diag] eps=0.150: 최대 생성원 dist/eps = 0.7073  (증명 bound/eps = 1.627)
+
+real	0m37.691s
+user	0m37.146s
+sys	0m0.068s

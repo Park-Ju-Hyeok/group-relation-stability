@@ -1,0 +1,16 @@
+a_max=1.7795  b=1.3091  a_a=1.3540 a_b=1.4142
+eps    bound_gen/eps   bound_all/eps   (반지름: eta=sqrt2*b*eps<1/2 => eps<0.2701)
+ 0.01    1.4498     1.8151
+ 0.05    1.6234     1.9887
+ 0.10    1.9443     2.3096
+ 0.15    2.4818     2.8471
+ 0.20    3.5515     3.9167
+ 0.25    7.2665     7.6318
+violations: 0
+관측 최대 (생성원 dist/eps, 전체 g dist/eps): {'S3_std': (np.float64(0.548), np.float64(0.784)), 'S3_perm': (np.float64(0.528), np.float64(0.781)), 'S3_triv+sign': (np.float64(0.472), np.float64(0.76)), 'S3_triv+std': (np.float64(0.617), np.float64(0.762))}
+S3 std 적대적 탐색 (eps=0.05) 최대 생성원 dist/eps: 0.6683  (증명 1.623)
+S3 std 적대적 탐색 (eps=0.2) 최대 생성원 dist/eps: 0.6740  (증명 3.551)
+
+real	2m28.885s
+user	2m27.028s
+sys	0m0.032s

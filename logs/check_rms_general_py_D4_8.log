@@ -1,0 +1,18 @@
+D4 a_gen=1.6583 a_max=2.6458 b=1.7043 반지름 0.2074
+  eps=0.01: 생성원 bound/eps=1.719  모든 g 2.707
+  eps=0.05: 생성원 bound/eps=2.037  모든 g 3.025
+  eps=0.1: 생성원 bound/eps=2.722  모든 g 3.709
+  eps=0.15: 생성원 bound/eps=4.252  모든 g 5.239
+violations: 0
+{표현: (시행수, 관측 최대 생성원 dist/eps, 모든 g dist/eps)}:
+   std d2 (8, np.float64(0.577), np.float64(0.75))
+   d1 (+,-) (15, np.float64(0.5), np.float64(0.75))
+   triv⊕std d3 (1, np.float64(0.436), np.float64(0.534))
+   sign⊕std d3 (2, np.float64(0.542), np.float64(0.588))
+   d2 1-dim ⊕ (5, np.float64(0.51), np.float64(0.546))
+적대적 탐색 [std d2] eps=0.050: 최대 생성원 dist/eps = 0.7460  (증명 bound/eps = 2.037)
+적대적 탐색 [std d2] eps=0.150: 최대 생성원 dist/eps = 0.7594  (증명 bound/eps = 4.252)
+
+real	0m58.472s
+user	0m57.710s
+sys	0m0.048s
