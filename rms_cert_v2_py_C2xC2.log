@@ -1,0 +1,21 @@
+C2xC2 대표: {'0123': '', '0132': 'b', '1023': 'a', '1032': 'AB'} 검증 항등식: 16
+c(g,h):
+ [[0 0 0 0]
+ [0 1 1 2]
+ [0 2 1 1]
+ [0 1 2 1]]
+a_g [0.     1.2247 1.2247 1.2247]
+lam_g [0. 1. 1. 1.]
+lam_gen=1.0000 lam_max=1.0000 a_gen=1.2247 b=0.9186 sqrt(A2)=1.0607
+반지름(생성원 bound 유한한 최대 eps): 0.5685
+ eps= 0.01: 생성원 bound/eps=  1.025   모든 g bound/eps=  1.025
+ eps= 0.05: 생성원 bound/eps=  1.129   모든 g bound/eps=  1.129
+ eps= 0.10: 생성원 bound/eps=  1.268   모든 g bound/eps=  1.268
+ eps= 0.15: 생성원 bound/eps=  1.428   모든 g bound/eps=  1.428
+ eps= 0.20: 생성원 bound/eps=  1.620   모든 g bound/eps=  1.620
+ eps= 0.25: 생성원 bound/eps=  1.864   모든 g bound/eps=  1.864
+ eps= 0.30: 생성원 bound/eps=  2.187   모든 g bound/eps=  2.187
+
+real	0m1.447s
+user	0m1.400s
+sys	0m0.016s
