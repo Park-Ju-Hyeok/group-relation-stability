@@ -1,102 +1,110 @@
-# 군 관계식 Frobenius 안정성: 추가 정리 5e–5g (RMS 인증서)
+# Frobenius Stability of Group Relations: Addenda 5e–5g (RMS and Averaged-Conjugate Certificates)
 
-*(AI 보조 작업 노트, 동료 심사 전)*
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25388326.svg)](https://doi.org/10.5281/zenodo.25388326)
 
-`group-relation-stability`(본문 논문 저장소)의 후속 노트 모음이다. 본문의 정리 1(보정 구성)을 **최악 쌍 결함 δ=max** 대신 **평균제곱(RMS) 결함**으로 다시 쓰고, 군별 **대표 단어 인증서**(c(g,h) = 관계자 켤레 개수)로 상수와 반지름을 줄인 과정을 기록한다.
+**Author:** Park JuHyeok ([ORCID 0009-0003-7180-273X](https://orcid.org/0009-0003-7180-273X))  
+**Status:** working notes (AI-assisted, not peer reviewed) · 2026-12-18  
+**Notes:** [`docs/progress_addendum_5e.md`](docs/progress_addendum_5e.md) · [`5f`](docs/progress_addendum_5f.md) · [`5g`](docs/progress_addendum_5g.md)
 
-**작성일:** 2026-12-18 · **저자:** Park JuHyeok ([ORCID 0009-0003-7180-273X](https://orcid.org/0009-0003-7180-273X))
+## Abstract
 
-## 요약
+These notes continue the main paper repository `group-relation-stability`. Theorem 1 (the corrective construction) is rewritten with the **mean-square (RMS) defect** in place of the **worst-pair defect δ=max**, and the constants and radii are reduced by **representative-word certificates**, where c(g,h) is the number of relator conjugates needed to write w_g w_h w_{gh}⁻¹.
 
-| 절 | 내용 | 상태 |
+## Summary
+
+| Section | Content | Status |
 |---|---|---|
-| 5e | Theorem 1‴ (RMS 버전): `‖u(g)−π(g)‖_F ≤ δ₁(g)+Φ(η)`, η=√2·δ̄<1/2. S₃ 인증서: 생성원 상수 √2, 반지름 0.2701 | 증명 [A] (독립 검산 전), 수치 [N] |
-| 5f | 같은 정리를 C₂×C₂, D₄에 적용. 군별 인증서 표. 반지름 0.385 / 0.207, ε=0.1에서 bound/ε = 1.45 / 2.72 | 인증서 [A 인증], 점검 [N] |
-| 5g | 1차 상수를 평균 켤레 개수 λ_g로 바꾼 bound (Theorem 1⁗). 반지름 0.569 / 0.410 / 0.320 (C₂×C₂ / S₃ / D₄) | **증명 없음 [Open]**, 인증서 수치 [A 인증] |
+| 5e | Theorem 1‴ (RMS version): `‖u(g)−π(g)‖_F ≤ δ₁(g)+Φ(η)`, η=√2·δ̄<1/2. S₃ certificate: generator constant √2, radius 0.2701 | proof [A] (not independently checked), numerics [N] |
+| 5f | The same theorem applied to C₂×C₂ and D₄. Per-group certificate tables. Radii 0.385 / 0.207, bound/ε = 1.45 / 2.72 at ε=0.1 | certificates [A-cert], checks [N] |
+| 5g | First-order constant replaced by the average conjugate count λ_g (Theorem 1⁗). Radii 0.569 / 0.410 / 0.320 (C₂×C₂ / S₃ / D₄) | **no proof [Open]**, certificate numbers [A-cert] |
 
-## 읽기 전에: 증명 상태
+## Proof status — read this first
 
-| 태그 | 의미 |
+| Tag | Meaning |
 |---|---|
-| **[A]** | 문서에 해석적 증명이 적혀 있음. 기계 검증이나 독립 검산은 받지 않음 |
-| **[A 인증]** | 대표 단어의 항등식 w_g w_h w_{gh}⁻¹를 관계자 켤레 곱으로 명시적으로 복원하고 자유 약분으로 재확인한 것 (`code/`) |
-| **[N]** | 부동소수점 수치 실험. 적대적 탐색값은 특정 π까지의 거리이므로 참 거리의 **상계**이다 |
-| **[Open]** | 미확립 |
+| **[A]** | an analytic proof is written in the note; it has received no machine verification or independent check |
+| **[A-cert]** | the identity w_g w_h w_{gh}⁻¹ of a representative word was explicitly reconstructed as a product of relator conjugates and re-checked by free reduction (`code/`) |
+| **[N]** | floating-point numerical experiment. An adversarial-search value is the distance to a particular π, hence an **upper bound** of the true distance |
+| **[Open]** | not established |
 
-**주의 (5g).** Theorem 1⁗의 부등식은 **증명이 이 저장소에 없다.** `docs/progress_addendum_5g_ko.md`의 수치는 이 공식에 인증서 값을 넣은 계산이며 증명 검산이 아니다. 따라서 5g의 개선된 상수·반지름은 "가정 하의 값"으로 읽어야 하고, 증명 가능한 결과는 5e/5f(Theorem 1‴)까지이다.
+**Caution (5g).** The inequality of Theorem 1⁗ has **no proof in this repository.** The numbers in `docs/progress_addendum_5g.md` come from inserting certificate values into this formula; they are not a proof check. The improved constants and radii of 5g must therefore be read as "values under an assumption"; the provable results are those up to 5e/5f (Theorem 1‴).
 
-## 재현 확인
+## Reproduction status
 
-모든 스크립트를 Python 3.12.3, NumPy 2.5.4, SciPy 1.18.1에서 각각 같은 명령줄로 실행했고 종료 코드는 모두 0이다. 로그는 `logs/`에 있다. 인증서 탐색(`rms_cert_*`, `s3_rms_certificate`)은 약 1.5분이고, 수치 검증·적대적 탐색은 합쳐 약 5분이다. `run_all.sh` 자체는 처음부터 끝까지 한 번에 실행하지 **않았다**(인증서 부분만 한 번에 실행했고, 나머지는 개별 실행). 문서의 수치와 로그를 수동으로 대조한 결과:
+Every script was run with Python 3.12.3, NumPy 2.5.4, SciPy 1.18.1, each with the same command line as in `run_all.sh`; all exit codes are 0. Logs are in `logs/`. The certificate searches (`rms_cert_*`, `s3_rms_certificate`) take about 1.5 min, and the numerical checks and adversarial searches about 5 min together. `run_all.sh` itself was **not** executed in one go from start to finish (the same commands were run individually). The numbers in the notes were compared by hand with the logs:
 
-| 항목 | 문서 값 | 로그 |
+| Item | Value in notes | Log |
 |---|---|---|
-| 5e S3 인증서 a_a, a_b, b | 1.354, 1.414, 1.3091 | 일치 |
-| 5f 인증서 (C₂×C₂ / S₃ / D₄) a_gen, b, 반지름 | 1.2247/0.9186/0.3849, 1.3540/1.2914/0.2738, 1.6583/1.7043/0.2074 | 일치 |
-| 5g λ_gen, 반지름 | 1.000/0.5685, 1.000/0.4099, 1.250/0.3198 | 일치 |
-| 5e.5 S3 적대적 탐색 (ε=0.05, 0.2) | 0.668, 0.674 | 0.6683, 0.6740 |
-| 5f.5 위반 수 | 세 군 모두 0건 | 0건 |
-| 5f.5 적대적 탐색 (ε=0.05, 0.15) | C₂×C₂ d=2 0.707, D₄ 0.746/0.759, S₃ 0.766/0.772 | 0.7071/0.7073, 0.7460/0.7594, 0.7661/0.7721 |
+| 5e S3 certificate a_a, a_b, b | 1.354, 1.414, 1.3091 | agrees |
+| 5f certificates (C₂×C₂ / S₃ / D₄) a_gen, b, radius | 1.2247/0.9186/0.3849, 1.3540/1.2914/0.2738, 1.6583/1.7043/0.2074 | agrees |
+| 5g λ_gen, radius | 1.000/0.5685, 1.000/0.4099, 1.250/0.3198 | agrees |
+| 5e.5 S3 adversarial search (ε=0.05, 0.2) | 0.668, 0.674 | 0.6683, 0.6740 |
+| 5f.5 number of violations | 0 for all three groups | 0 |
+| 5f.5 adversarial search (ε=0.05, 0.15) | C₂×C₂ d=2 0.707, D₄ 0.746/0.759, S₃ 0.766/0.772 | 0.7071/0.7073, 0.7460/0.7594, 0.7661/0.7721 |
 
-무작위·적대적 탐색은 시드가 고정되어 있고 SciPy 최적화기에 의존하므로 끝자리는 버전에 따라 다를 수 있다. 표는 수동 대조이며 자동 비교 스크립트는 없다.
+The random and adversarial searches use fixed seeds and depend on the SciPy optimizer, so the last digits may differ between versions. The table was compared by hand; there is no automatic comparison script. The console messages of the scripts were translated into English for this release (v0.1.0); the numerical output of every script is identical to that of the earlier Korean-language logs.
 
-**한계.** `check_*` 스크립트는 5e/5f의 정리(Theorem 1‴) 사슬만 점검한다. 5g.3의 사후 λ̂_g 점검(400회 섭동, 위반 0건)을 하는 스크립트는 자료에 없어서 재현되지 않았다. 5g의 bound 자체도 증명이 없다.
+**Limitations.** The `check_*` scripts only check the chain of the theorem of 5e/5f (Theorem 1‴). The script performing the a-posteriori λ̂_g check of 5g.3 (400 perturbations, 0 violations) is not among the material, so that check is not reproduced. The 5g bound itself has no proof.
 
-**업로드본 수정 1건.** 업로드된 `check_theorem1_v2.py`는 반환 dict에 `pi`가 없어서 `check_s3_rms_theorem.py`와 `check_rms_general.py`가 `KeyError: 'pi'`로 멈췄다. 5e 문서가 "(수정) 반환값에 π 추가"라고 적은 변경에 해당하므로, `chain()`의 반환값에 `pi=pi` 한 항목만 추가했다(74행). 다른 로직은 바꾸지 않았다.
+**One modification of the uploaded copy.** The uploaded `check_theorem1_v2.py` lacked `pi` in its returned dict, so `check_s3_rms_theorem.py` and `check_rms_general.py` stopped with `KeyError: 'pi'`. This corresponds to the change that note 5e describes as "(modified) π added to the return value"; only one item `pi=pi` was added to the return value of `chain()` (line 74). No other logic was changed.
 
-## 저장소 구성
+## Repository layout
 
 ```
-docs/progress_addendum_5e_ko.md   5e: RMS 정리(Theorem 1‴), S3 인증서
-docs/progress_addendum_5f_ko.md   5f: C2xC2, D4 인증서, 세 군 비교
-docs/progress_addendum_5g_ko.md   5g: λ_g bound(Theorem 1⁗), 인증서 재탐색
-code/rms_cert_general.py          2생성원 군(S3, C2xC2, D4)의 RMS 인증서 탐색 (5f)
-code/rms_cert_v2.py               λ_g bound, 반지름 이분법, 재탐색 (5g). rms_cert_general.py를 import
-code/s3_rms_certificate.py        S3 RMS 대표 탐색, 36개 항등식 복원 (5e)
-code/check_theorem1_v2.py         정리 사슬 수치 검증 모듈 (chain 함수, pi 반환 추가). 단독 실행 가능
-code/check_s3_rms_theorem.py      S3 RMS 정리 검증 + 적대적 탐색 (5e.5)
-code/check_rms_general.py         세 군 정리 사슬 검증 + 적대적 탐색 (5f.5, 5g.3 일부)
-logs/                             실행 로그와 환경
-run_all.sh                        위 스크립트 전체 재실행
+docs/progress_addendum_5e.md      5e: RMS theorem (Theorem 1‴), S3 certificate
+docs/progress_addendum_5f.md      5f: C2xC2 and D4 certificates, comparison of three groups
+docs/progress_addendum_5g.md      5g: λ_g bound (Theorem 1⁗), certificate re-search
+code/rms_cert_general.py          RMS-certificate search for two-generator groups (S3, C2xC2, D4) (5f)
+code/rms_cert_v2.py               λ_g bound, radius bisection, re-search (5g); imports rms_cert_general.py
+code/s3_rms_certificate.py        S3 RMS representative search, reconstruction of 36 identities (5e)
+code/check_theorem1_v2.py         numerical check module for the theorem chain (chain function, pi return added); runs standalone
+code/check_s3_rms_theorem.py      S3 RMS theorem check + adversarial search (5e.5)
+code/check_rms_general.py         theorem-chain check for the three groups + adversarial search (5f.5, part of 5g.3)
+logs/                             run logs and environment
+run_all.sh                        re-run all of the above scripts
 requirements.txt                  numpy, scipy
-CHECKSUMS.sha256                  문서와 코드의 SHA-256
+CHECKSUMS.sha256                  SHA-256 digests of notes and code
 ```
 
-## 포함되지 않은 파일
+## Not included
 
-- 5g.3의 사후 λ̂_g 수치 점검(랜덤·랭크-1 섭동 400회)을 하는 스크립트
-- 본문(5d 이전, `check_theorem1_chain.py` 등)은 `group-relation-stability` 저장소에 있고 여기에는 없다. 문서 속 "5d", "원문 §6" 등은 그쪽을 가리킨다.
+- The script for the a-posteriori λ̂_g check of 5g.3 (random and rank-1 perturbations, 400 runs)
+- The main text (5d and earlier, `check_theorem1_chain.py`, etc.) is in the `group-relation-stability` repository and not here. References such as "5d" or "original §6" in the notes point there.
 
-## 재현
+## Reproduce
 
 ```bash
 pip install -r requirements.txt
-bash run_all.sh          # 로그는 logs/에 저장
-# 하나씩
+bash run_all.sh          # logs are written to logs/
+# one at a time
 cd code
-python3 rms_cert_general.py D4 4   # 인자 4: 켤레 최대 개수
+python3 rms_cert_general.py D4 4   # argument 4: maximal number of conjugates
 python3 rms_cert_v2.py S3          # S3 | C2xC2 | D4
-python3 check_rms_general.py D4 8  # 인자 8: 적대적 재시작 수 (약 1분)
+python3 check_rms_general.py D4 8  # argument 8: number of adversarial restarts (about 1 min)
 ```
 
-## 남은 과제 (문서에서 발췌)
+## Open items (excerpt from the notes)
 
-- 5g bound의 증명 검산 (연산자 수준 평균과 (1−x)^{-1/2} 인자의 출처)
-- 5d.3, 5e.2 증명의 독립 검산
-- C₂×C₂, D₄의 참 국소 상수(하계) 계산
-- 관계자별 가중 인증서, 부호 상쇄 인증서, 반지름 η<1/2 한계의 sinΘ형 확장
+- Proof check of the 5g bound (the operator-level average, and the origin of the (1−x)^{-1/2} factor)
+- Independent check of the proofs of 5d.3 and 5e.2
+- Lower bounds for the true local constants of C₂×C₂ and D₄
+- Relator-weighted certificates, sign-cancellation certificates, a sinΘ-type extension of the radius limit η<1/2
 
-## AI 보조 명시
+## Citation
 
-이 노트는 Claude(Anthropic)의 상당한 도움으로 작성되었다(유도, 수치 실험, 코드). **동료 심사를 받지 않았으므로** 증명과 수치를 직접 재확인하기 바란다.
+See [`CITATION.cff`](CITATION.cff) (GitHub's *Cite this repository* button), or cite the archived version:
 
-## 라이선스
+> Park JuHyeok. *Addenda 5e–5g: RMS and averaged-conjugate certificates for Frobenius stability of finite-group relations* (v0.1.0, AI-assisted working notes, not peer reviewed). Zenodo, 2026. https://doi.org/10.5281/zenodo.25388326
 
-- **코드** (`code/`): MIT — [`LICENSE`](LICENSE)
-- **문서** (`docs/`): CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ (저자 Park JuHyeok 표기 시 공유·변경 가능)
+## AI-assistance statement
 
-## 무결성
+This work was produced with substantial AI assistance. The derivations, numerical experiments and code were prepared with Claude (Anthropic), and the English translation of the notes and scripts' console output was prepared with Claude as well. The author takes responsibility for the contents. The notes have **not been peer reviewed**; please re-check the proofs and numbers yourself. The numerical parts are floating-point experiments, not formal verification. Errors are possible — please open an issue if you find one.
 
-```bash
-sha256sum -c CHECKSUMS.sha256
-```
+## License
+
+- **Code** (`code/`): MIT — see [`LICENSE`](LICENSE).
+- **Notes** (`docs/`): CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ (you may share and adapt with attribution to Park JuHyeok).
+
+## Integrity
+
+`CHECKSUMS.sha256` lists SHA-256 digests of the notes and the code. Verify with `sha256sum -c CHECKSUMS.sha256` (Linux/macOS) or `Get-FileHash docs\progress_addendum_5e.md -Algorithm SHA256` (PowerShell). The archived, citable version with a DOI is on Zenodo: https://doi.org/10.5281/zenodo.25388326
