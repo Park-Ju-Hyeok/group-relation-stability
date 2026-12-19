@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Proof-status tags
+\newcommand{\tagA}{\textsf{[A]}}       % analytic proof written here, not independently checked
+\newcommand{\tagCert}{\textsf{[A-cert]}} % explicit certificate, reconstructed and re-checked
+\newcommand{\tagN}{\textsf{[N]}}       % floating-point numerical experiment
+\newcommand{\tagOpen}{\textsf{[Open]}} % not established
+
+\newcommand{\Fn}[1]{\lVert #1\rVert_F}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\mean}{mean}
+
+\title{Frobenius Stability of Group Relations:\\
+Addenda 5e--5g (RMS and Averaged-Conjugate Certificates)}
+\author{Park JuHyeok\\[2pt]\small ORCID: \href{https://orcid.org/0009-0003-7180-273X}{0009-0003-7180-273X}}
+\date{December 18, 2026\\[2pt]\small Working draft --- see Section~\ref{sec:status} for the proof status of each result\\[2pt]
+\small DOI: \href{https://doi.org/10.5281/zenodo.25388326}{10.5281/zenodo.25388326}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+These addenda continue the main repository \texttt{group-relation-stability}.
+For a finite group $G$ given by relators and a map $u:G\to U(d)$ with $u(e)=I$ that
+satisfies the relators up to a Frobenius defect $\eps$, we study the distance of
+$u$ to an exact representation $\pi$ of the same dimension. The worst-pair defect
+used earlier is replaced by the \emph{mean-square (RMS) defect}, and the constants
+and radii are reduced by \emph{representative-word certificates}, in which
+$c(g,h)$ is the number of relator conjugates needed to write $w_gw_hw_{gh}^{-1}$.
+For $S_3$ the generator constant becomes $\sqrt2$ with proved radius $0.2701$;
+for $C_2\times C_2$ and $D_4$ the radii are $0.385$ and $0.207$. A further
+bound with the average conjugate count $\lambda_g$ as first-order constant is
+recorded, but its proof is \emph{not} available here; its numbers are
+conditional. All certificates were reconstructed explicitly, and the theorem chain
+was checked numerically (floating point, counterexample search, not proof).
+\end{abstract}
+
+\section{Setting and notation}\label{sec:setting}
+
+Let $G$ be a finite group of order $N$ with a presentation on two generators
+$a,b$. For each $g\in G$ fix a word $w_g$ (a \emph{representative}) in the
+generators and write $u(g)$ for its value when the generators are replaced by
+unitaries $U_a,U_b\in U(d)$; $u(e)=I$. Let $\eps$ be the largest Frobenius
+defect of the relators evaluated at $U_a,U_b$.
+The groups treated are:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Group & Presentation & Relators & Order\\
+\midrule
+$S_3$ & $\langle a,b\mid a^2,b^3,(ab)^2\rangle$ & $aa,\ bbb,\ abab$ & 6\\
+$C_2\times C_2$ & $\langle a,b\mid a^2,b^2,(ab)^2\rangle$ & $aa,\ bb,\ abab$ & 4\\
+$D_4$ & $\langle a,b\mid a^4,b^2,(ab)^2\rangle$ & $aaaa,\ bb,\ abab$ & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $g,h\in G$ let $c(g,h)$ be the number of relator conjugates $v\,r^{\pm1}v^{-1}$
+whose product equals the word $w_gw_hw_{gh}^{-1}$. Conjugation and inversion preserve the
+Frobenius norm and $\Fn{X_1\cdots X_k-I}\le\sum_i\Fn{X_i-I}$, so
+\[
+\Fn{u(g)u(h)-u(gh)}\le c(g,h)\,\eps .
+\]
+Put
+\[
+a_g=\sqrt{\mean_h c(g,h)^2},\qquad \lambda_g=\mean_h c(g,h),\qquad
+b=\mean_g a_g,\qquad A_2=\mean_g a_g^2 .
+\]
+Since $\lambda_g\le a_g$ (Jensen), $\lambda_g$ is never larger than $a_g$.
+We also use
+\[
+\delta_1(g):=\Fn{\rho(g)T-Tu(g)},\qquad
+\delta_1(g)^2=\frac1N\sum_{h\in G}\Fn{u(g)u(h)-u(gh)}^2,\qquad
+\bar\delta:=\frac1N\sum_g\delta_1(g),
+\]
+where $\rho$ is the regular representation and $T$ the associated isometry
+(the identity for $\delta_1(g)^2$ is exact: put $y=gh$ in the block difference
+of the main repository, \S5b), and the function
+\[
+\Phi(\eta)=x\bigl(\varphi(x)+\gamma(x)\bigr),\quad x=\Bigl(\frac{\eta}{1-\eta}\Bigr)^2,\quad
+\varphi(x)=\frac{(1-x)^{-1/2}-1}{x},\quad \gamma(x)=\frac1{1+\sqrt{1-x}} .
+\]
+
+\paragraph{Proof-status tags.}
+\tagA: an analytic proof is written, with no machine verification or independent
+check. \tagCert: the identity $w_gw_hw_{gh}^{-1}$ was explicitly reconstructed as a
+product of relator conjugates and re-checked by free reduction.
+\tagN: floating-point experiment; an adversarial-search value is the distance to a
+particular $\pi$, hence an \emph{upper bound} of the true distance.
+\tagOpen: not established.
+
+\section{The RMS theorem (Theorem 1$'''$)}\label{sec:rms}
+
+In the proof of Theorem~1$''$ of the main repository (\S5d), the worst-pair defect
+$\delta=\max$ enters in two places only:
+(i) $\eta=\Fn{P-P_0}\le\sqrt2\,\mathrm{avg}_g\Fn{\rho(g)T-Tu(g)}$, and
+(ii) $\Fn{J^*(\rho(g)T-Tu(g))}\le\Fn{\rho(g)T-Tu(g)}$.
+Both only require a mean square over $h$ and a mean over $g$.
+
+\begin{theorem}[RMS version]\label{thm:rms}
+Let $u:G\to U(d)$ with $u(e)=I$, and $\delta_1,\bar\delta$ as above. If
+$\eta:=\sqrt2\,\bar\delta<1/2$, there is an exact representation $\pi$ of the same
+dimension $d$ such that for \emph{every} $g$
+\[
+\Fn{u(g)-\pi(g)}\ \le\ \delta_1(g)+\Phi(\eta).
+\]
+\end{theorem}
+\noindent\tagA\ \emph{Proof.} As in \S5d.3 of the main repository, with two changes.
+(a$'$) $\eta\le\mathrm{avg}_g\Fn{\rho(g)P_0\rho(g)^*-P_0}\le\sqrt2\,\mathrm{avg}_g\Fn{\rho(g)T-Tu(g)}=\sqrt2\,\bar\delta$,
+applying $\Fn{AA^*-BB^*}\le\sqrt2\Fn{A-B}$ for each $g$ and averaging.
+(e$'$) In step (e)-2, for each $g$, $\Fn{J^*(\rho(g)T-Tu(g))}\le\delta_1(g)$.
+Steps (b), (c), (d), (e)-1 and (e)-3 do not use $\delta$, only $\eta$.
+Summing gives $\delta_1(g)+\Phi(\eta)$. \qed
+
+\begin{remark}
+Theorem~1$''$ is the special case $\delta_1(g)\le\delta$, $\bar\delta\le\delta$. The
+form above is closer to the averaged hypothesis of Gowers--Hatami while keeping
+dimension preservation and the per-$g$ bound; the relation to prior work has not
+been checked. The proof of \S5d.3 itself lives in the main repository and has not
+been independently checked (\tagOpen).
+\end{remark}
+
+With a certificate, $\delta_1(g)\le a_g\eps$, $\bar\delta\le b\eps$ and
+$\eta=\sqrt2\,b\,\eps$; the proved radius is $\eps<1/(2\sqrt2\,b)$.
+
+\section{The $S_3$ certificate and result (\S5e)}\label{sec:s3}
+
+Representatives were searched with the RMS objective (minimize $\max_g\sqrt{\mean_h c^2}$),
+exhaustively over length $\le4$ among combinations certifiable with $\le3$ conjugates:
+\[
+\{e:\varnothing,\ a:a,\ b:b,\ (0\,2\,1):BA,\ b^2:bb,\ (2\,1\,0):AB\}
+\]
+(capital letters are inverses). All 36 identities were reconstructed and re-checked
+\tagCert. The table of $c(g,h)$ (rows $g$, columns $h$; order $e,(021),a,b,b^2,(210)$):
+
+\begin{center}
+\begin{tabular}{@{}lcccccc|c@{}}
+\toprule
+$g\backslash h$ & $e$ & $(021)$ & $a$ & $b$ & $b^2$ & $(210)$ & $a_g$\\
+\midrule
+$e$      & 0&0&0&0&0&0 & 0\\
+$(021)$  & 0&1&1&3&2&2 & 1.780\\
+$a$      & 0&2&1&1&2&1 & \textbf{1.354}\\
+$b$      & 0&1&1&0&1&3 & \textbf{1.414}\\
+$b^2$    & 0&2&2&1&1&2 & 1.528\\
+$(210)$  & 0&3&2&1&2&1 & 1.780\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hence $b=1.3091$, $\eta=1.8514\,\eps$, and the proved radius is $\eps<0.2701$
+\tagA. For the generators
+$\Fn{U_a-\pi(a)}\le1.354\eps+\Phi(\eta)$ and $\Fn{U_b-\pi(b)}\le1.414\eps+\Phi(\eta)$.
+
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\eps$ & 0.01 & 0.05 & 1/12 & 0.10 & 0.15 & 0.20 & 0.25\\
+\midrule
+generator bound$/\eps$ & 1.45 & 1.62 & 1.82 & 1.94 & 2.48 & 3.55 & 7.27\\
+all-$g$ bound$/\eps$   & 1.82 & 1.99 & 2.19 & 2.31 & 2.85 & 3.92 & 7.63\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So $\eps\le0.1\Rightarrow$ generator distance $\le1.95\eps$, and
+$\eps\le0.15\Rightarrow\le2.5\eps$. As $\eps\to0$ the constant is $\sqrt2$
+(generators) and $1.78$ (all $g$). Compared with the earlier results of the main
+repository:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & draft & 5b ($L{=}4$) & 5c & 5d ($1''$, $L{=}3$) & \textbf{5e (RMS)}\\
+\midrule
+proved radius & 1/64 & 1/16 & 1/12 & 1/12 & \textbf{0.2701}\\
+constant as $\eps\to0$ & 92 & 20 & 15 & 3 & \textbf{1.414}\\
+radius vs.\ jump $0.7654$ & $49\times$ & $12\times$ & $9\times$ & $9\times$ & about $2.8\times$\\
+constant vs.\ lower bound $0.587$ & $157\times$ & $43\times$ & $32\times$ & $5.1\times$ & $2.4\times$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Numerical check \tagN.}
+For the $S_3$ representations std, perm ($d=3$), triv$\oplus$sign and triv$\oplus$std, the
+generators were perturbed near the exact representation (random and rank-1,
+$\eps\le0.26$), 60 trials each. Checked: $\delta_1(g)\le a_g\eps$,
+$\bar\delta\le b\eps$, the exact identity for $\delta_1(g)$, $\eta\le\sqrt2\bar\delta$,
+$r\le\eta/(1-\eta)$, $\Fn S\le r^2$, the final $\Fn{u-\pi}\le\delta_1(g)+\Phi(\eta)$,
+and exact representability of $J^*\rho J$ ($<10^{-8}$): \textbf{0 violations}.
+Maximal observed generator dist$/\eps$: random $0.47$--$0.62$, all $g$ $0.76$--$0.78$.
+An adversarial search on $S_3$ std (Nelder--Mead, 20 restarts) reaches
+$0.668$ ($\eps=0.05$) and $0.674$ ($\eps=0.2$), against proved bounds $1.62$ and $3.55$;
+these are distances to a particular $\pi$, hence upper bounds of the true distance,
+and do not contradict $K\ge0.587$. This is a counterexample search, not a proof.
+
+\section{Applying the theorem to $C_2\times C_2$ and $D_4$ (\S5f)}\label{sec:cd}
+
+The theorem is used unchanged; only the certificate is rebuilt. Certificates use up to
+4 conjugates (for $D_4$ with $\le3$ conjugates no combination is certifiable, since
+$a^4$ has length 4). Representatives: exhaustive for length $\le3$, then coordinate-wise
+improvement for length $\le4$, with objective the generator bound at $\eps=0.1$.
+
+\paragraph{$C_2\times C_2$ \tagCert.} Representatives $\{e:\varnothing,a:a,b:b,ab:AB\}$,
+16 identities, at most 2 conjugates; rows $b,a,ab$ all have $a_g=1.2247$:
+$a_{\mathrm{gen}}=\sqrt{3/2}$, $b=0.9186$, radius $\eps<0.3849$.
+Generator bound$/\eps$ is $1.242,\,1.321,\,1.450,\,1.627,\,1.883$ at
+$\eps=0.01,\,0.05,\,0.10,\,0.15,\,0.20$.
+
+\paragraph{$D_4$ \tagCert.} Representatives
+$\{e:\varnothing,\ b:b,\ (BA),\ a:a,\ (abA),\ a^2:AA,\ a^3:aaa,\ (AB)\}$,
+64 identities, at most 4 conjugates (five pairs need 4). Here
+$a_{\mathrm{gen}}=\max(1.658,1.414)=1.658$, $a_{\max}=2.646$, $b=1.7043$,
+radius $\eps<0.2074$. Generator bound$/\eps$ is $1.719,\,2.037,\,2.722,\,4.252,\,13.50$
+at $\eps=0.01,\,0.05,\,0.10,\,0.15,\,0.20$.
+
+\paragraph{$S_3$ with up to 4 conjugates.} Representatives $\{e,a,b,BA,B,ba\}$ give
+$a_{\mathrm{gen}}=1.354$, $a_{\max}=2.273$, $b=1.2914$, radius $0.2738$
+(compare $1.414,\,1.309,\,0.2701$ in Section~\ref{sec:s3}).
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Group & Order & $a_{\mathrm{gen}}$ & $b$ & proved radius & bound$/\eps$ at $\eps=0.1$\\
+\midrule
+$C_2\times C_2$ & 4 & 1.225 & 0.919 & 0.385 & 1.45\\
+$S_3$           & 6 & 1.354 & 1.291 & 0.274 & 1.87\\
+$D_4$           & 8 & 1.658 & 1.704 & 0.207 & 2.72\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Constant and radius worsen as the order and the relator length ($a^4$ in $D_4$) grow.
+For reference, the $d=1$ ``ghost level'' $D^*$ computed from the formulas of Theorems~4/5
+of the main repository is $\sqrt3$ for $C_2\times C_2$, $0.7654$ for $S_3$ and
+$1.1756$ for $D_4$ (not re-confirmed numerically here). Only for $S_3$ is the jump a
+confirmed upper bound of the radius; for the other two this is a yardstick, not an
+upper bound of the stability radius.
+
+\paragraph{Numerical check \tagN.} For each group the certificate is recomputed and
+the generators perturbed near the exact representation ($\eps<0.98\cdot$radius).
+All inequalities of the chain were checked: \textbf{0 violations} for all three groups.
+Adversarial-search values (upper bounds of the distance to a particular $\pi$):
+$C_2\times C_2$ $d=2$: $0.707$; $D_4$ std: $0.746$ ($\eps=0.05$), $0.759$ ($\eps=0.15$);
+$S_3$ std: $0.766$, $0.772$. They are not used as lower bounds of the local constant.
+
+\section{First-order constant $\lambda_g$ (\S5g)}\label{sec:lambda}
+
+With $\alpha\le A_2\eps^2$, $\beta\le b\eps$, $r=\sqrt{\beta^2+\alpha^2}/(1-\alpha)$,
+$x=r^2$ (conditions $\alpha<1/2$, $x<1$), the bound recorded in \S5g is
+\[
+\Fn{u(g)-\pi(g)}\ \le\ (1-x)^{-1/2}\lambda_g\eps + x\bigl[\varphi(x)+\gamma(x)+2(1-x)^{-1/2}\bigr].
+\]
+
+\begin{remark}[Conditional]\label{rem:cond}
+\tagOpen\ \textbf{The proof of this bound is not in the present material.} The numbers
+below result from inserting certificate values into this formula and are not a proof
+check. They must be read as ``values under an assumption''; the provable results are
+those of Sections~\ref{sec:rms}--\ref{sec:cd}.
+\end{remark}
+
+Re-searching representatives (up to 4 conjugates, word length $\le4$; all 16/36/64
+identities reconstructed \tagCert) gives:
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Group & $\lambda_{\mathrm{gen}}$ & $b$ & radius & bound$/\eps$ ($\eps{=}0.1$) & bound$/\eps$ ($\eps{=}0.2$)\\
+\midrule
+$C_2\times C_2$ & 1.000 & 0.919 & 0.569 & 1.268 & 1.620\\
+$S_3$           & 1.000 & 1.294 & 0.410 & 1.553 & 2.443\\
+$D_4$           & 1.250 & 1.704 & 0.320 & 2.259 & 4.393\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Compared with Section~\ref{sec:cd} ($\eps=0.1$, generators): $C_2\times C_2$
+$1.450\to1.268$, $S_3$ $1.944\to1.553$, $D_4$ $2.722\to2.259$; radii
+$0.385\to0.569$, $0.270\to0.410$, $0.207\to0.320$. The radius gain comes from the gap
+condition in the form $(\alpha,\beta)$, not from $\lambda_g$; only the $\eps\to0$
+constant is a pure $\lambda_g$ effect. For $S_3$ the representatives
+$\{e:\varnothing,(021):BA,a:a,b:b,(201):B,(210):AB\}$ are used; $\lambda_a=0.833$,
+$\lambda_b=1.000$. $C_2\times C_2$ and $D_4$ are optimal with the earlier
+representatives.
+
+\paragraph{Saturation \tagN.} Changing the objective $\eps\in\{0.01,0.1,0.2,0.3\}$,
+the conjugate length to $|v|\le4$, or the word length to $\le5$ does not change the
+optimum (except $D_4$ at $\eps=0.3$, where $\lambda_{\mathrm{gen}}=1.5$ and radius
+$0.328$). Five or more conjugates were not implemented.
+
+\section{Status of results and open items}\label{sec:status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.1\linewidth}p{0.44\linewidth}@{}}
+\toprule
+Result & Tag & Remaining work\\
+\midrule
+Theorem~\ref{thm:rms} (RMS version) & \tagA & Rests on \S5d.3 of the main repository; independent check of both\\
+$S_3$, $C_2\times C_2$, $D_4$ certificates & \tagCert & Explicit identities reconstructed and re-checked\\
+Chain checks, adversarial searches & \tagN & Counterexample search only\\
+$\lambda_g$ bound (Section~\ref{sec:lambda}) & \tagOpen & No proof; numbers conditional\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Reproduction status.} All scripts were run with Python 3.12.3, NumPy
+2.5.4, SciPy 1.18.1, each with the command line of \texttt{run\_all.sh}; all exit codes
+are $0$ and the logs are in \texttt{logs/}. \texttt{run\_all.sh} itself was not executed in
+one go. The numbers of this paper were compared by hand with the logs. The adversarial
+and random searches use fixed seeds and depend on the SciPy optimizer, so last digits
+may vary. The script of the a-posteriori $\hat\lambda_g$ check of \S5g.3 (400
+perturbations, 0 violations; maximal observed $\hat\lambda_{\mathrm{gen}}/\eps$:
+$0.845$, $0.718$, $0.993$ for $C_2\times C_2$, $S_3$, $D_4$) is not among the material,
+so that check is not reproduced. One modification was needed in the uploaded copy:
+\texttt{pi=pi} was added to the return value of \texttt{chain()} in
+\texttt{check\_theorem1\_v2.py}.
+
+\medskip\noindent\textbf{Open items.}
+\begin{enumerate}[leftmargin=*]
+\item Proof check of the $\lambda_g$ bound (operator-level averaging; origin of the factor $(1-x)^{-1/2}$).
+\item Independent check of the proofs of \S5d.3 and Theorem~\ref{thm:rms}: line by line, in particular the $(I-P)^{-1}$ argument in step (b), the identity $J^*\rho R=0$ in step (d), and the per-$g$ application in (a$'$).
+\item Lower bounds for the true local constants of $C_2\times C_2$ and $D_4$ (for $S_3$ $K(\mathrm{std})=0.587$; until then no ``proved constant vs.\ lower bound'' gap is claimed for the other two).
+\item Relator-weighted certificates (keeping the three relator defects separate), sign-cancellation certificates, and a $\sin\Theta$-type extension of the radius limit $\eta<1/2$. A theoretical floor $\lambda_a+\lambda_b\ge(N+1)/N$ was noted but not checked.
+\end{enumerate}
+
+\section*{Statement on AI assistance}
+This paper was prepared with substantial AI assistance. Its mathematical content derives from the author's working notes, which were also prepared with AI assistance; the derivations, numerical experiments and code, and the typesetting and English translation of this manuscript, were produced with Claude (Anthropic). The author is responsible for the content. The manuscript has not been peer reviewed, and the numerical results (tag \tagN) are floating-point experiments, not formal verification.
+
+\end{document}
